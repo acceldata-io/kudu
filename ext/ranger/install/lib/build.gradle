@@ -12,7 +12,11 @@ configurations.all {
     transitive = false
 }
 configurations {
-    download
+    download {
+        // Guava 33.x publishes android and standard-jvm variants. This
+        // configuration has no JVM attribute, so Gradle 8 cannot choose.
+        attributes.attribute(org.gradle.api.attributes.Attribute.of("org.gradle.jvm.environment", String), "standard-jvm")
+    }
 }
 dependencies {
     download "commons-cli:commons-cli:${commonscliVersion}"
